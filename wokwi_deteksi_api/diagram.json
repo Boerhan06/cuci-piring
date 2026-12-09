@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "author": "Burhan",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 44.4,
+      "left": 186.2,
+      "attrs": {
+        "color": "red"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 128.75,
+      "left": 124.8,
+      "attrs": {
+        "value": "220"
+      }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:2", "r1:1", "red", [ "h24", "v-4.8" ] ],
+    [ "r1:2", "led1:A", "red", [ "h18", "v-48" ] ],
+    [ "led1:C", "esp:GND.2", "black", [ "v19.2", "h-67.2", "v-57.6" ] ]
+  ],
+  "dependencies": {}
+}
